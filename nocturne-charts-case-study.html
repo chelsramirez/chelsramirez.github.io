@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Found 10 Issues. Fixed 10. — Nocturne Charts Case Study · Nocturne Interactive</title>
+  <meta name="description" content="How Nocturne Charts was checked against reference charts and Swiss Ephemeris: an accuracy audit recorded 10 findings, and all 10 were fixed. No personal chart data.">
+  <meta name="theme-color" content="#07090F">
+  <meta property="og:site_name" content="Nocturne Interactive">
+  <meta property="og:title" content="Found 10 issues. Fixed 10. — Nocturne Charts case study">
+  <meta property="og:description" content="An accuracy audit of Nocturne Charts recorded 10 findings, and all 10 were fixed. Built with AI. Checked like a product.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chelsramirez.github.io/nocturne-charts-case-study.html">
+  <meta property="og:image" content="https://chelsramirez.github.io/assets/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nocturne Charts 3D astrocartography globe and Human Design BodyGraph for a sample chart">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://chelsramirez.github.io/assets/og-card.jpg">
+  <link rel="canonical" href="https://chelsramirez.github.io/nocturne-charts-case-study.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Nocturne Interactive, back to top">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5"/>
+          <path d="M21 45V19l22 26V19" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="47" cy="17" r="2.6" fill="#9AA0F0"/>
+        </svg>
+        <span class="brand-text">Nocturne <em>Interactive</em></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#checks">Checks</a>
+        <a href="index.html#packages">Packages</a>
+        <a href="index.html#process">Process</a>
+        <a class="nav-cta" href="index.html#hire">Hire</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="case-hero">
+      <p class="eyebrow"><span class="dot"></span>Case Study · Nocturne Charts</p>
+      <h1>Found 10 issues. <em>Fixed 10.</em></h1>
+      <p class="lede">Nocturne Charts is an interactive birth chart, astrocartography, Destiny Matrix and Human Design app that runs in the browser. On Dec 29, 2026, a read-only accuracy audit checked its calculations against reference charts and Swiss Ephemeris, a professional astronomy library. It recorded 10 findings. All 10 were fixed.</p>
+      <ul class="case-meta" aria-label="Project labels">
+        <li class="status status-live">Live</li>
+        <li class="status">Open source</li>
+        <li class="status">Self-initiated</li>
+      </ul>
+      <ul class="summary-grid" aria-label="Audit summary">
+        <li><b>10</b>findings recorded by the audit</li>
+        <li><b>10</b>fixed</li>
+        <li><b>7</b>were in the public Nocturne Charts app</li>
+        <li><b>3</b>were in private working copies of the same chart tools</li>
+      </ul>
+    </div>
+
+    <article class="case-body">
+      <h2>How it was <em>checked</em></h2>
+      <p>The audit was read-only: it inspected the code and data and compared results with independent calculations, without changing anything. It checked the planetary positions against Swiss Ephemeris across 30 test charts, including Southern Hemisphere births, daylight-saving edges and births before 1970. Sun, Mercury, Venus, Mars and the outer planets, the lunar nodes, the Ascendant, the Midheaven and the Lahiri ayanamsa were all within 0.04° of Swiss Ephemeris, with no sign mismatches. The Destiny Matrix calculations matched an independent implementation with no mismatches. The problems were not in the basic planet positions. They were in how some results were derived, labeled or displayed.</p>
+
+      <h2>The 10 <em>findings</em></h2>
+      <p>Described in plain language. By severity, the audit counted 1 critical, 3 high, 3 medium and 3 low. Seven were in the public app; three were in private working copies of the same chart tools and are listed for completeness.</p>
+      <ol class="issues">
+        <li class="card issue">
+          <div class="issue-head"><span class="issue-num">01</span><h3>Human Design gate accuracy</h3><span class="sev">Critical</span><span class="where">Public app</span></div>
+          <p><strong>Found:</strong> The Human Design calculator used sun-centered planet positions instead of Earth-based ones, ignored the birth time zone, used a fixed 88.5-day offset for the design date instead of the exact 88° solar arc, and read a midnight-hour birth time as noon.</p>
+          <p class="fix"><b>Fixed:</b> The calculator now uses Earth-based positions, converts the birth time with its time zone, solves for the exact 88° solar arc, and reads midnight correctly.</p>
+        </li>
+        <li class="card issue">
+          <div class="issue-head"><span class="issue-num">02</span><h3>Retrograde planets</h3><span class="sev">High</span><span class="where">Public app</span></div>
+          <p><strong>Found:</strong> Every calculated planet was marked as moving direct, even when it was retrograde. In the audit’s 30 test charts, all 61 retrograde planets were shown as direct.</p>
+          <p class="fix"><b>Fixed:</b> Retrograde motion is now calculated from each planet’s movement, so retrograde planets are flagged.</p>
+        </li>
+        <li class="card issue">
+          <div class="issue-head"><span class="issue-num">03</span><h3>House systems</h3><span class="sev">High</span><span class="where">Public app</span></div>
+          <p><strong>Found:</strong> Charts were labeled Tropical (Placidus) and Vedic (Whole Sign), but many were silently calculated with Equal houses. Across 330 placements in the test charts, 69 tropical and 164 Vedic placements landed in the wrong house.</p>
+          <p class="fix"><b>Fixed:</b> Tropical charts now use Placidus houses and Vedic charts use Whole Sign houses, and the active house system is shown.</p>
+        </li>
+        <li class="card issue">
+          <div class="issue-head"><span class="issue-num">04</span><h3>Good-days calendar</h3><span class="sev">High</span><span class="where">Public app</span></div>
+          <p><strong>Found:</strong> After scoring each day, the calendar relabeled the bottom ~30% of every month as “Challenging” and the top ~30% as “Supportive,” so a mostly good month could still look partly challenging.</p>
+          <p class="fix"><b>Fixed:</b> Day labels now follow the actual score thresholds, so a supportive day is not relabeled just because of where it ranks in the month.</p>
+        </li>
+        <li class="card issue">
+          <div class="issue-head"><span class="issue-num">05</span><h3>Vedic lunar-mansion text</h3><span class="sev">Medium</span><span class="where">Private working copy</span></div>
+          <p><strong>Found:</strong> A written Vedic reading named the wrong lunar mansion (nakshatra) for the Sun, placing it on a border it was not near.</p>
+          <p class="fix"><b>Fixed:</b> The text now names the correct lunar mansion.</p>
+        </li>
+        <li class="card issue">
+          <div class="issue-head"><span class="issue-num">06</span><h3>Time zones and daylight saving</h3><span class="sev">Medium</span><span class="where">Public app</span></div>
+          <p><strong>Found:</strong> A built-in sample chart used a daylight-saving offset for a spring date before daylight saving time had started that year. Being one hour off shifts the Ascendant and Midheaven by about 15°.</p>
+          <p class="fix"><b>Fixed:</b> The sample chart now uses the correct historical offset, looked up from the date, time and time zone.</p>
+        </li>
+        <li class="card issue">
+          <div class="issue-head"><span class="issue-num">07</span><h3>Two-chart comparison</h3><span class="sev">Medium</span><span class="where">Public app</span></div>
+          <p><strong>Found:</strong> The comparison between two charts only checked the Sun through Pluto, leaving out the Ascendant, Midheaven, lunar nodes, Chiron and Lilith, so some close contacts never appeared.</p>
+          <p class="fix"><b>Fixed:</b> The comparison now includes the angles, nodes, Chiron and Lilith.</p>
+        </li>
+        <li class="card issue">
+          <div class="issue-head"><span class="issue-num">08</span><h3>Degree display</h3><span class="sev">Low</span><span class="where">Public app</span></div>
+          <p><strong>Found:</strong> A position just under the end of a sign could display as “30°00′” of that sign instead of rolling over to “0°00′” of the next sign.</p>
+          <p class="fix"><b>Fixed:</b> Degrees now roll over to the next sign correctly.</p>
+        </li>
+        <li class="card issue">
+          <div class="issue-head"><span class="issue-num">09</span><h3>Lilith label</h3><span class="sev">Low</span><span class="where">Private working copy</span></div>
+          <p><strong>Found:</strong> Lilith was calculated as True (osculating) Lilith but labeled only “Lilith,” which can confuse anyone comparing it with Mean Lilith.</p>
+          <p class="fix"><b>Fixed:</b> It is now labeled “Lilith (True).”</p>
+        </li>
+        <li class="card issue">
+          <div class="issue-head"><span class="issue-num">10</span><h3>Rounding</h3><span class="sev">Low</span><span class="where">Private working copy</span></div>
+          <p><strong>Found:</strong> The same value appeared with slightly different rounding in two tables, for example a distance shown as 85.5 mi in one place and 85.2 mi in another.</p>
+          <p class="fix"><b>Fixed:</b> Rounding is now consistent across the tables.</p>
+        </li>
+      </ol>
+
+      <h2>How the fixes were <em>confirmed</em></h2>
+      <p>The public fixes are in the open-source history of Nocturne Charts, in two commits on Dec 29, 2026: one for the Human Design engine and daylight-saving offsets, and one for retrogrades, house systems, the good-days calendar, the two-chart comparison and the degree display. The fixes were checked with targeted tests against reference values, including the Placidus house cusps, retrograde flags and the Human Design gates. The three private-copy findings were corrected in those copies as well.</p>
+
+      <h2>What this means <em>for a client</em></h2>
+      <p>Building with AI is fast, but speed only helps if someone checks the result. This is the loop I use on client work: compare the output with a trusted reference, write down exactly what is wrong and how serious it is, fix it, and re-check. Every package delivery includes a one-page check report that records what was tested and what was fixed.</p>
+
+      <h2>Privacy</h2>
+      <p>This case study uses only sample charts and counts from the audit. It contains no real names, birth dates, birth times or birth places. In Nocturne Charts, visitor profiles are saved only on the visitor’s own device.</p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://chelsramirez.github.io/nocturne-charts/" target="_blank" rel="noopener">Open Nocturne Charts ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/chelsramirez/nocturne-charts" target="_blank" rel="noopener">Source on GitHub ↗</a>
+        <a class="btn btn-ghost" href="index.html#checks">Back to the portfolio</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">Nocturne <em>Interactive</em></span>
+        <p>Available for fixed-price builds via Contra, Upwork, or GitHub · © 2026 Nocturne Interactive · Chelsea Ramirez</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/chelsramirez" target="_blank" rel="noopener">github.com/chelsramirez</a>
+        <a href="https://github.com/chelsramirez/nocturne-charts" target="_blank" rel="noopener">Nocturne Charts repo</a>
+        <a href="https://github.com/chelsramirez/realm-atlas" target="_blank" rel="noopener">RealmAtlas repo</a>
+        <a href="https://github.com/chelsramirez/luxe-3d-showcase" target="_blank" rel="noopener">Luxe 3D Studio repo</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
