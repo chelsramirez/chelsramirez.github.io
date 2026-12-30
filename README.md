@@ -8,6 +8,7 @@ A one-page static site (plain HTML, CSS, and JavaScript) served by GitHub Pages 
 
 ## Featured work
 
+- [Nocturne Charts](https://chelsramirez.github.io/nocturne-charts/) — interactive Birth Chart, Astrocartography, Destiny Matrix and Human Design app ([source](https://github.com/chelsramirez/nocturne-charts))
 - [RealmAtlas](https://chelsramirez.github.io/realm-atlas/) — interactive 3D realm cartography ([source](https://github.com/chelsramirez/realm-atlas))
 - [Luxe 3D Studio](https://chelsramirez.github.io/luxe-3d-showcase/) — commercial product configurator demo ([source](https://github.com/chelsramirez/luxe-3d-showcase))
 - Interactive 3D Astrology & Generational Map — private prototype, demo recording on request
