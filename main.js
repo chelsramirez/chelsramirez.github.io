@@ -1,12 +1,9 @@
-// Nocturne Interactive — subtle starfield, scroll reveal, sticky header state.
 (function () {
-  "use strict";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // Scroll reveal
+  // Scroll reveals
   var items = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !reduceMotion) {
+  if (!reduceMotion && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -20,25 +17,29 @@
     items.forEach(function (el) { el.classList.add("in"); });
   }
 
-  // Starfield
+  // Starfield (cached viewport size avoids per-frame reflow; pauses when tab is hidden)
   var canvas = document.getElementById("stars");
   if (!canvas) return;
   var ctx = canvas.getContext("2d");
+  if (!ctx) return;
   var stars = [];
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var viewW = 0;
+  var viewH = 0;
+  var rafId = 0;
 
   function resize() {
-    var w = window.innerWidth;
-    var h = window.innerHeight;
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
+    viewW = window.innerWidth;
+    viewH = window.innerHeight;
+    canvas.width = Math.floor(viewW * dpr);
+    canvas.height = Math.floor(viewH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var count = Math.round((w * h) / 9000);
+    var count = Math.min(180, Math.round((viewW * viewH) / 9000));
     stars = [];
     for (var i = 0; i < count; i++) {
       stars.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
+        x: Math.random() * viewW,
+        y: Math.random() * viewH,
         r: Math.random() * 1.1 + 0.2,
         a: Math.random() * 0.5 + 0.15,
         p: Math.random() * Math.PI * 2,
@@ -50,9 +51,7 @@
   }
 
   function draw(t) {
-    var w = window.innerWidth;
-    var h = window.innerHeight;
-    ctx.clearRect(0, 0, w, h);
+    ctx.clearRect(0, 0, viewW, viewH);
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
       var tw = reduceMotion ? s.a : s.a * (0.7 + 0.3 * Math.sin(t * 0.0006 * s.s + s.p));
@@ -64,16 +63,26 @@
   }
 
   function loop(t) {
+    if (document.hidden) {
+      rafId = 0;
+      return;
+    }
     draw(t);
-    requestAnimationFrame(loop);
+    rafId = requestAnimationFrame(loop);
   }
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && !reduceMotion && !rafId) {
+      rafId = requestAnimationFrame(loop);
+    }
+  });
 
   var resizeTimer;
   window.addEventListener("resize", function () {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(resize, 150);
-  });
+  }, { passive: true });
 
   resize();
-  if (!reduceMotion) requestAnimationFrame(loop);
+  if (!reduceMotion) rafId = requestAnimationFrame(loop);
 })();

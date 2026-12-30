@@ -253,3 +253,9 @@ h2 em { font-style: italic; color: var(--gold); }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* iOS Safari safe-area support */
+@supports (padding: env(safe-area-inset-top)) {
+  .site-header { padding-top: env(safe-area-inset-top); }
+  .site-footer { padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
+}

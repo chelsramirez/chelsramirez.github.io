@@ -6,14 +6,49 @@
   <title>Nocturne Interactive — Chelsea Ramirez, AI Interactive Prototyper &amp; Creative Developer</title>
   <meta name="description" content="Nocturne Interactive, founded by Chelsea Ramirez. Responsive desktop and mobile interactive 3D web apps, custom data visualizers, and repeatable AI creative workflows.">
   <meta name="theme-color" content="#07090F">
+  <meta property="og:site_name" content="Nocturne Interactive">
   <meta property="og:title" content="Nocturne Interactive — Chelsea Ramirez">
   <meta property="og:description" content="Interactive 3D web apps, custom data visualizers, and repeatable AI creative workflows, built and tested for desktop and mobile.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chelsramirez.github.io/">
-  <meta property="og:image" content="https://chelsramirez.github.io/assets/realmatlas-desktop.jpg">
+  <meta property="og:image" content="https://chelsramirez.github.io/assets/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nocturne Interactive portfolio preview showing interactive 3D web apps by Chelsea Ramirez">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nocturne Interactive — Chelsea Ramirez">
+  <meta name="twitter:description" content="Interactive 3D web apps, custom data visualizers, and repeatable AI creative workflows, built and tested for desktop and mobile.">
+  <meta name="twitter:image" content="https://chelsramirez.github.io/assets/og-card.jpg">
   <link rel="canonical" href="https://chelsramirez.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://chelsramirez.github.io/#chelsea",
+        "name": "Chelsea Ramirez",
+        "jobTitle": "AI Interactive Prototyper & Creative Developer",
+        "url": "https://chelsramirez.github.io/",
+        "sameAs": ["https://github.com/chelsramirez"],
+        "worksFor": { "@id": "https://chelsramirez.github.io/#studio" }
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://chelsramirez.github.io/#studio",
+        "name": "Nocturne Interactive",
+        "url": "https://chelsramirez.github.io/",
+        "image": "https://chelsramirez.github.io/assets/og-card.jpg",
+        "description": "Creative-tech studio building responsive desktop and mobile interactive 3D web apps, custom data visualizers, and repeatable AI creative workflows.",
+        "founder": { "@id": "https://chelsramirez.github.io/#chelsea" },
+        "priceRange": "$75/hr · $1,000–$1,500 fixed"
+      }
+    ]
+  }
+  </script>
   <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
@@ -57,7 +92,7 @@
           <a class="btn btn-ghost" href="#packages">View Fixed-Price Packages</a>
         </div>
         <ul class="hero-facts" aria-label="At a glance">
-          <li><span>01</span> Live, public 3D app</li>
+          <li><span>01</span> Live, public 3D apps</li>
           <li><span>02</span> Open-source code</li>
           <li><span>03</span> Tested on desktop &amp; mobile</li>
         </ul>
@@ -66,10 +101,10 @@
       <figure class="hero-visual" aria-label="Nocturne Charts, an interactive astrology and Human Design app shown on desktop and mobile">
         <div class="device device-desktop">
           <div class="device-bar"><i></i><i></i><i></i><span>chelsramirez.github.io/nocturne-charts</span></div>
-          <img src="assets/nocturne-charts-desktop.webp" width="1200" height="700" alt="Nocturne Charts on desktop: a 3D astrocartography globe with planetary lines for a sample chart." fetchpriority="high">
+          <img src="assets/nocturne-charts-desktop.webp" width="1200" height="700" fetchpriority="high" decoding="async" alt="Nocturne Charts on desktop: a 3D astrocartography globe with planetary lines for a sample chart." fetchpriority="high">
         </div>
         <div class="device device-phone">
-          <img src="assets/nocturne-charts-mobile.webp" width="390" height="760" alt="Nocturne Charts on a phone: a 3D Human Design BodyGraph for a sample chart with touch controls." loading="lazy">
+          <img src="assets/nocturne-charts-mobile.webp" width="390" height="760" decoding="async" alt="Nocturne Charts on a phone: a 3D Human Design BodyGraph for a sample chart with touch controls." loading="lazy">
         </div>
         <figcaption class="visual-tag">Nocturne Charts · Live</figcaption>
       </figure>
@@ -104,7 +139,7 @@
 
         <article class="card work-card work-wide reveal">
           <a class="card-media" href="https://chelsramirez.github.io/realm-atlas/" target="_blank" rel="noopener" aria-label="Open the live RealmAtlas app">
-            <img src="assets/realmatlas-desktop.jpg" width="1200" height="700" alt="RealmAtlas 3D realm map" loading="lazy">
+            <img src="assets/realmatlas-desktop.webp" width="1200" height="700" alt="RealmAtlas 3D realm map" loading="lazy" decoding="async">
             <span class="media-open">Open live app ↗</span>
           </a>
           <div class="card-body">
@@ -321,11 +356,12 @@
           <ul class="checks">
             <li>Reusable prompt and QC playbook, or</li>
             <li>Structured desktop &amp; mobile UX / AI-output audit</li>
-            <li>Verified fixes checked against the agreed checklist</li>
+            <li>Up to 5 verified fixes checked against the agreed checklist</li>
           </ul>
           <a class="btn btn-ghost btn-sm" href="#hire">Start a sprint</a>
         </article>
       </div>
+      <p class="note" style="margin-top:1.25rem;text-align:center;">Need custom extensions or ongoing advisory? Available at <strong>$75/hr</strong>.</p>
     </section>
 
     <section class="section wrap" id="process" aria-labelledby="process-title">
@@ -362,6 +398,7 @@
           <a class="btn btn-ghost" href="https://github.com/chelsramirez/nocturne-charts" target="_blank" rel="noopener">Nocturne Charts repository ↗</a>
           <a class="btn btn-ghost" href="https://github.com/chelsramirez/realm-atlas" target="_blank" rel="noopener">RealmAtlas repository ↗</a>
         </div>
+        <p class="note" style="margin-top:1.1rem;">Direct booking links for <strong>Contra</strong> and <strong>Upwork</strong> go live Sunday, Jan 3, 2027. Until then, explore the source repos or reach out via GitHub.</p>
       </div>
     </section>
   </main>
@@ -376,6 +413,7 @@
         <a href="https://github.com/chelsramirez" target="_blank" rel="noopener">github.com/chelsramirez</a>
         <a href="https://github.com/chelsramirez/nocturne-charts" target="_blank" rel="noopener">Nocturne Charts repo</a>
         <a href="https://github.com/chelsramirez/realm-atlas" target="_blank" rel="noopener">RealmAtlas repo</a>
+        <a href="https://github.com/chelsramirez/luxe-3d-showcase" target="_blank" rel="noopener">Luxe 3D Studio repo</a>
         <a href="#top">Back to top ↑</a>
       </nav>
     </div>

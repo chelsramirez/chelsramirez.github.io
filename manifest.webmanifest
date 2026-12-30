@@ -1,0 +1,26 @@
+{
+  "name": "Nocturne Interactive — Chelsea Ramirez",
+  "short_name": "Nocturne Interactive",
+  "description": "Interactive 3D web apps, custom data visualizers, and repeatable AI creative workflows by Chelsea Ramirez.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07090F",
+  "theme_color": "#07090F",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
